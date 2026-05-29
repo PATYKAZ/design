@@ -26,7 +26,7 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex flex-col w-[280px] min-h-screen bg-white text-white shrink-0 border-r border-white/5">
+    <aside className="flex flex-col w-[290px] h-full bg-white text-white shrink-0 border-r border-white/5">
       {/* Logo */}
       <div className="flex items-center gap-2.5 px-5 py-5">
         <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-sm font-bold shadow-lg shadow-emerald-500/30">

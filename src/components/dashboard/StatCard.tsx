@@ -37,7 +37,7 @@ export default function StatCard({ card, value }: Props) {
         <p className="text-xs text-gray-400">{card.sub}</p>
       </div>
       <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${card.iconBg} group-hover:scale-110 transition-transform duration-200`}>
-        <span className={`w-5 h-5 ${card.iconColor}`}>
+        <span className={`w-5 h-5 ${card.iconColor}`}>  
           {iconComponents[card.icon]}
         </span>
       </div>

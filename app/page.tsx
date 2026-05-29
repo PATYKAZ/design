@@ -1,6 +1,6 @@
 import MainLayout from "@/components/layout/MainLayout";
 import StatCardsGrid from "@/components/dashboard/StatCardsGrid";
-import DashboardCharts from "@/components/dashboard/DashboardCharts";
+import OtaTable from "@/components/dashboard/OtaTable";
 import TimelineButtons from "@/components/dashboard/TimelineButtons";
 
 export default function DashboardPage() {
@@ -23,7 +23,7 @@ export default function DashboardPage() {
 
       <div className="space-y-4 w-full">
         <StatCardsGrid />
-        <DashboardCharts />
+        <OtaTable />
       </div>
     </MainLayout>
   );

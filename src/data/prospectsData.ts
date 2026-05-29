@@ -409,6 +409,10 @@ export const prospects: Prospect[] = [
 
 // ─── Derived lists ────────────────────────────────────────────────────────────
 
+import { bulkProspects } from "./bulkRdvData";
+// Merge bulk generated data with hand-crafted prospects
+prospects.push(...bulkProspects);
+
 export const prospectCountries = [...new Set(prospects.map((p) => p.country))].sort();
 export const prospectOrigins = [...leadSources] as ProspectOrigin[];
 export const prospectStatuses  = ["nouveau", "qualifié", "non qualifié", "client", "perdu"] as ProspectStatus[];

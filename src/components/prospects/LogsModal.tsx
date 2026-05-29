@@ -48,7 +48,7 @@ export default function LogsModal({ open, onClose, logs }: Props) {
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-[3px] z-40" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/50 z-40" onClick={onClose} />
 
       <div className="fixed inset-0 z-50 flex justify-end">
         <div className="bg-white shadow-2xl w-full max-w-2xl flex flex-col h-full overflow-hidden">

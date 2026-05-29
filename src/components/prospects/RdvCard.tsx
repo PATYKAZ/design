@@ -130,7 +130,7 @@ function EditModal({ rdv, rdvIndex, onClose, onSave, onOpenOtaDate }: EditModalP
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-[3px] z-40" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/50 z-40" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex justify-end">
         <div className="bg-white shadow-2xl w-full max-w-lg flex flex-col h-full overflow-hidden">
 
@@ -292,7 +292,7 @@ function EditOtaDateModal({ rdv, onClose, onSave }: EditOtaDateModalProps) {
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-[3px] z-40" onClick={onClose} />
+      <div className="fixed inset-0 bg-black/50 z-40" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex justify-end">
         <div className="bg-white shadow-2xl w-full max-w-md flex flex-col h-full overflow-hidden">
           <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
@@ -366,7 +366,7 @@ function EditOtaDateModal({ rdv, onClose, onSave }: EditOtaDateModalProps) {
 function DeleteConfirm({ onConfirm, onCancel }: { onConfirm: () => void; onCancel: () => void }) {
   return (
     <>
-      <div className="fixed inset-0 bg-black/40 backdrop-blur-[3px] z-40" onClick={onCancel} />
+      <div className="fixed inset-0 bg-black/50 z-40" onClick={onCancel} />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-red-100 flex items-center justify-center mx-auto text-red-600"><TrashIcon /></div>

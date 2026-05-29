@@ -1,9 +1,8 @@
-import { statCards, todayStats, type RdvStatus, type StatCard as StatCardType } from "@/data/mockData";
+import { statCards, todayStats, type RdvStatus } from "@/data/mockData";
 import StatCard from "./StatCard";
 
 // Map each card status to its computed today value
-// StatCard.status can be "encoded" | RdvStatus, so we type accordingly
-const todayValueMap: Record<StatCardType["status"], number> = {
+const todayValueMap: Record<RdvStatus | "encoded", number> = {
   encoded:     todayStats.encoded,
   confirmed:   todayStats.confirmed,
   cancelled:   todayStats.cancelled,

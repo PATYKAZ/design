@@ -631,9 +631,8 @@ export const navGroups = [
   {
     group: "ANALYSE",
     items: [
-      { label: "Chantiers",        icon: "tool",       href: "/chantiers" },
+      { label: "Créer RDV Prospection Chantier",        icon: "tool",       href: "/chantiers" },
       { label: "Agence",           icon: "building",   href: "/agence" },
-      { label: "Quality Call",     icon: "phone",      href: "/quality-call" },
       { label: "Stats HDA",        icon: "bar-chart",  href: "/stats-hda" },
       { label: "Stats Call Maroc", icon: "bar-chart2", href: "/stats-call-maroc" },
     ],

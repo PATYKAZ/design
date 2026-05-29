@@ -39,13 +39,6 @@ export default function TopBar() {
           </span>
           <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-emerald-500 rounded-full" />
         </button>
-        <button
-          onClick={() => open()}
-          className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-medium px-3.5 py-2 rounded-lg transition-colors shadow-sm shadow-emerald-600/20"
-        >
-          <span className="w-4 h-4"><PlusIcon /></span>
-          Nouveau RDV
-        </button>
       </div>
     </header>
   );

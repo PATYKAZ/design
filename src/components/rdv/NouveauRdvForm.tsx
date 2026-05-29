@@ -16,7 +16,6 @@ interface FormData {
   origine:       string;
   foireLibramont: string;
   commentaire:   string;
-  ota:           string;
 }
 
 const EMPTY: FormData = {
@@ -27,7 +26,6 @@ const EMPTY: FormData = {
   origine:        "",
   foireLibramont: "",
   commentaire:    "",
-  ota:            "",
 };
 
 // ─── Avatar helpers ───────────────────────────────────────────────────────────
@@ -311,7 +309,7 @@ export default function NouveauRdvForm() {
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-[3px] z-40"
+        className="fixed inset-0 bg-black/50 z-40"
         onClick={close}
         aria-hidden="true"
       />
@@ -433,10 +431,23 @@ export default function NouveauRdvForm() {
                 {/* OTA */}
                 <div>
                   <FieldLabel>OTA (Vendeur)</FieldLabel>
-                  <OtaDropdown
-                    value={form.ota}
-                    onChange={(v) => setForm((f) => ({ ...f, ota: v }))}
-                  />
+                  <div className="flex items-center gap-2.5 px-3 py-2.5 border border-gray-200 rounded-xl bg-gray-50 cursor-not-allowed">
+                    <div className="w-7 h-7 rounded-lg bg-gray-200 flex items-center justify-center shrink-0">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-4 h-4 text-gray-400">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                      </svg>
+                    </div>
+                    <span className="flex-1 text-sm text-gray-400 italic">Assignation automatique selon le secteur</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-gray-300 shrink-0">
+                      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                  </div>
+                  <p className="text-[11px] text-gray-400 mt-1.5 flex items-center gap-1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3 shrink-0">
+                      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    L&apos;OTA sera assigné automatiquement selon le code postal et la disponibilité.
+                  </p>
                 </div>
 
                 {/* Origine */}

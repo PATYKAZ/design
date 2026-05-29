@@ -15,11 +15,11 @@ import {
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const COUNTRY_OPTIONS = [
-  { value: "France",     label: "France",     flag: "🇫🇷" },
-  { value: "Belgique",   label: "Belgique",   flag: "🇧🇪" },
-  { value: "Luxembourg", label: "Luxembourg", flag: "🇱🇺" },
-  { value: "Suisse",     label: "Suisse",     flag: "🇨🇭" },
-  { value: "Italie",     label: "Italie",     flag: "🇮🇹" },
+  { value: "France",     label: "France",     flag: "🇫🇷", code: "fr" },
+  { value: "Belgique",   label: "Belgique",   flag: "🇧🇪", code: "be" },
+  { value: "Luxembourg", label: "Luxembourg", flag: "🇱🇺", code: "lu" },
+  { value: "Suisse",     label: "Suisse",     flag: "🇨🇭", code: "ch" },
+  { value: "Italie",     label: "Italie",     flag: "🇮🇹", code: "it" },
 ];
 
 const ROOF_STATES = ["Excellent", "Bon", "Moyen", "Mauvais"] as const;
@@ -215,7 +215,7 @@ export default function NouveauProspectForm() {
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-[3px] z-40 transition-opacity"
+        className="fixed inset-0 bg-black/50 z-40 transition-opacity"
         onClick={close}
         aria-hidden="true"
       />
@@ -294,13 +294,20 @@ export default function NouveauProspectForm() {
                       key={country.value}
                       type="button"
                       onClick={() => setForm((f) => ({ ...f, country: country.value }))}
-                      className={`rounded-xl border px-3 py-2.5 text-sm font-medium transition-all ${
+                      className={`rounded-xl border px-3 py-2.5 text-sm font-medium transition-all flex items-center gap-2 ${
                         form.country === country.value
                           ? "border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm shadow-emerald-500/10"
                           : "border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:bg-gray-50"
                       }`}
                     >
-                      <span className="mr-1.5 text-base">{country.flag}</span>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`https://flagcdn.com/24x18/${country.code}.png`}
+                        width={20}
+                        height={15}
+                        alt={country.label}
+                        className="rounded-sm shrink-0 object-cover"
+                      />
                       {country.label}
                     </button>
                   ))}
@@ -495,27 +502,6 @@ export default function NouveauProspectForm() {
 
               <div className="h-px bg-gradient-to-r from-transparent via-gray-100 to-transparent" />
 
-              {/* ── Statut ── */}
-              <div>
-                <SectionTitle>Statut</SectionTitle>
-                <div className="flex flex-wrap gap-2">
-                  {prospectStatuses.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => setForm((f) => ({ ...f, status: s }))}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-                        form.status === s
-                          ? STATUS_COLORS[s] + " border-transparent shadow-sm"
-                          : "bg-white text-gray-500 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
-                      }`}
-                    >
-                      {STATUS_LABELS[s]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               <div>
                 <FieldLabel>Notes</FieldLabel>
                 <textarea
@@ -529,7 +515,7 @@ export default function NouveauProspectForm() {
             </div>
 
             {/* Footer */}
-            <div className="sticky bottom-0 bg-white/95 backdrop-blur-sm border-t border-gray-100 px-6 py-4 flex items-center gap-2.5">
+            <div className="sticky bottom-0 bg-white border-t border-gray-100 px-6 py-4 flex items-center gap-2.5">
               <button
                 type="submit"
                 className={`flex-1 text-white text-sm font-bold py-2.5 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-[0.98] ${

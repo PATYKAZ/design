@@ -15,7 +15,7 @@ export default function MainLayout({ children }: Props) {
     <ProspectFormProvider>
       <RdvFormProvider>
         <TimelineProvider>
-          <div className="flex h-screen bg-gray-50 overflow-hidden w-full">
+          <div className="flex bg-gray-50 w-full" style={{ height: "100dvh", overflow: "hidden" }}>
             <Sidebar />
             <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
               <TopBar />

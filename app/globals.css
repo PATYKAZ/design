@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --font-sans: var(--font-geist);
   --color-emerald-primary: #059669;
   --color-sidebar-bg: #111827;
